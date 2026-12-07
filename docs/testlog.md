@@ -9,5 +9,5 @@
 | 07/12 | Pop on empty stack | IllegalStateException | PASS | – |
 | 07/12 | Push past capacity | IllegalStateException | PASS | – |
 | 07/12 | clear() | size 0 | PASS | – |
-
+| 07/12 | Shuffle covers every position |Card in last slot moves |FAIL → PASS | Loop stopped at length -1, so A of spades was always drawn first; switched to the standard count-down Fisher-Yates||
 Screenshot: stack-test.png
