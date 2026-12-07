@@ -27,6 +27,15 @@
 | 07/12 | toArray length | 2 | FAIL → PASS | ClassCastException: toArray returns Object[] cast to T[] (type erasure); now stored as Object[] |
 | 07/12 | remove() on empty bag | null | | |
 | 07/12 | clear() | size 0, isEmpty true | | |
+| 07/12 | Hand card count (5♠ Q♥ 7♣ 4♦ A♠) | 5 | PASS | |
+| 07/12 | Hand raw total, Ace = 11 | 37 | PASS | |
+| 07/12 | Hand countAces | 1 | PASS | |
+| 07/12 | Hand toString | all 5 cards shown | PASS | Prints in reverse order because LinkedBag adds to the front of the chain (expected) |
+| 07/12 | Hand after clear() | count 0, total 0 | PASS | |
+| 07/12 | Hand looping over cards | no exception | FAIL → PASS | for-each over toArray() threw ClassCastException (Object[] treated as Card[]); added private getCards() helper that casts each item |
+
+
 Screenshot: stack-test.png
 Screenshot: deck-test1.png && deck-test2.png
 Screenshot: linkedBag-test.png
+Screenshot: hand-test.png

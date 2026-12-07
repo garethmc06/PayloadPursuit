@@ -1,6 +1,6 @@
 package model;
 import adt.LinkedBag;
-// A player's cards for one round, stored in LinkedBAg because the order of the cards does not matter
+// A player's cards for one round, stored in LinkedBag because the order of the cards does not matter
 public class Hand {
     private final LinkedBag<Card> cards;
 
@@ -19,17 +19,15 @@ public class Hand {
 
     public int getRawTotal(){
         int total = 0;
-        for(Object item: cards.toArray()){ // Had to first create an object item then cast the item to card to avoid class cast exception
-            Card card = (Card) item;
-            total+=card.getValue();
+        for(Card card: getCards()){
+            total+= card.getValue();
         }
         return total;
     }
 
     public int countAces(){
         int aces = 0;
-        for(Object item: cards.toArray()){
-            Card card = (Card) item;
+        for(Card card: getCards()){
             if(card.getRank().isAce()){
                 aces++;
             }
@@ -44,11 +42,20 @@ public class Hand {
     @Override
     public String toString(){
         String result = "";
-        for(Object item : cards.toArray()){
-            Card card = (Card) item;
+        for(Card card: getCards()){
             result += card + " ";
         }
         return result.trim();
+    }
+
+    // Helper method created to avoid class cast exception, overall just makes the code a bit cleaner.
+    private Card[] getCards(){
+        Object[] items = cards.toArray();
+        Card[] result = new Card[items.length];
+        for(int i = 0; i < items.length; i++){
+            result[i] = (Card) items[i];
+        }
+        return result;
     }
 
 
