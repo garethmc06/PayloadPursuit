@@ -33,9 +33,19 @@
 | 07/12 | Hand toString | all 5 cards shown | PASS | Prints in reverse order because LinkedBag adds to the front of the chain (expected) |
 | 07/12 | Hand after clear() | count 0, total 0 | PASS | |
 | 07/12 | Hand looping over cards | no exception | FAIL → PASS | for-each over toArray() threw ClassCastException (Object[] treated as Card[]); added private getCards() helper that casts each item |
+| 07/12 | score() undershoot: total 30, target 38 | 8 | | |
+| 07/12 | score() overshoot: total 41, target 38 | 9 (3 × 3 penalty) | | |
+| 07/12 | score() perfect hit: total 38, target 38 | -4 | | |
+| 07/12 | Ace stays 11 (spec Jo44 R1: 5, 10, Q, 3, A) | total 39, score 3 | | Reducing to 29 would score 9, so the Ace correctly stays 11 |
+| 07/12 | Ace reduced (spec Sam89 R1: 6, 9, 7, A, 8, 2) | total 33, score 5 | | 43 scores 15, 33 scores 5, so the Ace correctly becomes 1 |
+| 07/12 | Two Aces: A, A, K | total 32, score 6 | | Tries 32 / 22 / 12; 32 is best |
+| 07/12 | Ace gives a perfect hit: 3, J, 8, K, A, target 32 | total 32, score -4 | | 42 would score 30; reducing gives the perfect bonus |
+| 07/12 | No Aces: K, Q, 9 | total 29, score 9 | | Nothing to optimise |
+
 
 
 Screenshot: stack-test.png
 Screenshot: deck-test1.png && deck-test2.png
 Screenshot: linkedBag-test.png
 Screenshot: hand-test.png
+Screenshot: score-test.png
