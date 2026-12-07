@@ -41,7 +41,10 @@
 | 07/12 | Two Aces: A, A, K | total 32, score 6 | | Tries 32 / 22 / 12; 32 is best |
 | 07/12 | Ace gives a perfect hit: 3, J, 8, K, A, target 32 | total 32, score -4 | | 42 would score 30; reducing gives the perfect bonus |
 | 07/12 | No Aces: K, Q, 9 | total 29, score 9 | | Nothing to optimise |
-
+| 07/12 | L1 round, guess 5 | cards, total and score correct | | |
+| 07/12 | L1 guess boundaries 1 and 26 | both accepted | | |
+| 07/12 | L1 invalid input: abc, blank, 0, 27 | re-prompt each time, no crash | | |
+| 07/12 | L1 Ace reduction shown in play | "Ace reduced" line, score uses reduced total | | |
 
 
 Screenshot: stack-test.png
@@ -49,3 +52,4 @@ Screenshot: deck-test1.png && deck-test2.png
 Screenshot: linkedBag-test.png
 Screenshot: hand-test.png
 Screenshot: score-test.png
+Screenshot: input-validation.png
