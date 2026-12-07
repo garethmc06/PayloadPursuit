@@ -17,6 +17,16 @@
 | 07/12 | reset() refills deck | 52 cards | | |
 | 07/12 | Same seed → same order | Two Deck(42)s give identical first 5 cards | | |
 | 07/12 | First card varies across seeds 1–10 | Not A♠ every time (regression check for shuffle bug) | | |
-
+| 07/12 | LinkedBag new bag | size 0, isEmpty true | | |
+| 07/12 | LinkedBag add 3 items | size 3, isEmpty false | | |
+| 07/12 | remove("B") from middle of chain | true (regression test) | | remove(T) previously never advanced currentNode, so only the first node was checked; fixed with getNext() in the loop |
+| 07/12 | remove() | returns an item, size drops by 1 | | |
+| 07/12 | remove("D") not in bag | false, size unchanged | | |
+| 07/12 | getFrequencyOf("A") | 2 | | |
+| 07/12 | contains("A") / contains("Z") | true / false | | |
+| 07/12 | toArray length | 2 | FAIL → PASS | ClassCastException: toArray returns Object[] cast to T[] (type erasure); now stored as Object[] |
+| 07/12 | remove() on empty bag | null | | |
+| 07/12 | clear() | size 0, isEmpty true | | |
 Screenshot: stack-test.png
-Screenshot: deck-test.png
+Screenshot: deck-test1.png && deck-test2.png
+Screenshot: linkedBag-test.png
