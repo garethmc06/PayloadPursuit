@@ -62,7 +62,16 @@
 | 08/12 | clear() empties queue | isEmpty true | | clear() originally didn't reset size, so isEmpty stayed false and the next enqueue crashed; added size = 0 |
 | 08/12 | Enqueue after clear (regression) | size 1, front X | | |
 | 08/12 | Turn-order alternation (dequeue then re-enqueue) | front goes a, b, a, b | | Proves the queue can alternate who goes first each round |
-
+| 08/12 | adjustTarget both under (30, 35 vs 38) | 42 | | |
+| 08/12 | adjustTarget both over (40, 45 vs 38) | 34 | | |
+| 08/12 | adjustTarget split (30, 40) | 38 | | |
+| 08/12 | adjustTarget perfect + under (38, 30) | 38: a perfect hit isn't an undershoot | | |
+| 08/12 | adjustTarget both perfect | 38 | | |
+| 08/12 | Full match: 5 rounds played | rounds 1–5 | | |
+| 08/12 | Full match: turn order alternates | first player swaps each round | | |
+| 08/12 | Full match: target shift shown in play | "Both undershot: 38 -> 42" / "Both overshot" | | |
+| 08/12 | Full match: running totals | add up correctly each round | | |
+| 08/12 | Full match: winner | lowest total wins | | Winner logic was reversed (higher won); swapped |
 Screenshot: stack-test.png
 Screenshot: deck-test1.png && deck-test2.png
 Screenshot: linkedBag-test.png
