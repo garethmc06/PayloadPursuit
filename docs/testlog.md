@@ -45,7 +45,23 @@
 | 07/12 | L1 guess boundaries 1 and 26 | both accepted | | |
 | 07/12 | L1 invalid input: abc, blank, 0, 27 | re-prompt each time, no crash | | |
 | 07/12 | L1 Ace reduction shown in play | "Ace reduced" line, score uses reduced total | | |
-
+| 08/12 | Two names accepted | "Jo", "Sam" | Both accepted, game continues | | |
+| 08/12 | Blank name rejected | (Enter) | "Name cannot be blank", re-prompts | | |
+| 08/12 | Duplicate name rejected (case-insensitive) | "Jo", then "jo" | "Names must be different", re-prompts for player 2 | | |
+| 08/12 | Random first player | Run 5 times | First player varies between runs | | |
+| 08/12 | Both players draw from the same deck | Normal round | No card appears in both hands | | |
+| 08/12 | Second player sees first result | Normal round | First player's cards, total and score shown before second guesses | | |
+| 08/12 | Round winner = lower score | Normal round | Player with the lower score is declared the winner | | Winner was originally reversed (higher score won); swapped the names in the if/else if |
+| 08/12 | Draw handled | Equal scores (rare) | "It's a draw!" | | |
+| 08/12 | Invalid guess rejected | "abc", 0, 27 | Re-prompts each time, no crash | | |
+| 08/12 | New queue is empty | isEmpty true | | |
+| 08/12 | Enqueue a, b, c | size 3, front a | | |
+| 08/12 | Dequeue order (FIFO) | a, then b, then c | | |
+| 08/12 | Dequeue on empty queue | IllegalStateException | | |
+| 08/12 | getFront on empty queue | IllegalStateException | | getFront originally printed a message then crashed with NullPointerException; changed to throw IllegalStateException |
+| 08/12 | clear() empties queue | isEmpty true | | clear() originally didn't reset size, so isEmpty stayed false and the next enqueue crashed; added size = 0 |
+| 08/12 | Enqueue after clear (regression) | size 1, front X | | |
+| 08/12 | Turn-order alternation (dequeue then re-enqueue) | front goes a, b, a, b | | Proves the queue can alternate who goes first each round |
 
 Screenshot: stack-test.png
 Screenshot: deck-test1.png && deck-test2.png
@@ -53,3 +69,4 @@ Screenshot: linkedBag-test.png
 Screenshot: hand-test.png
 Screenshot: score-test.png
 Screenshot: input-validation.png
+Screenshot: linkedQueue-test.png
