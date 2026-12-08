@@ -3,6 +3,7 @@ package ui;
 import java.util.Scanner;
 
 // Input helper reprompts on a bad input instead of crashing.
+// This way of using input also gets rid of the nextLine bug etc.
 public class InputHelper {
     private final Scanner scan = new Scanner(System.in);
 
