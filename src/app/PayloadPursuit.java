@@ -3,6 +3,7 @@ package app;
 
 import model.MatchRecord;
 import model.Player;
+import service.Leaderboard;
 import service.PlayerRegistry;
 import ui.InputHelper;
 import engine.Match;
@@ -16,6 +17,7 @@ public class PayloadPursuit {
         RuleConfig config = RuleConfig.variantA();
         InputHelper input = new InputHelper();
         PlayerRegistry registry = new PlayerRegistry();
+        Leaderboard leaderboard = new Leaderboard(registry);
 
         //Welcome UI
         System.out.println("Welcome to Payload pursuit! (" + config.getVariantName() + ")");
@@ -32,9 +34,9 @@ public class PayloadPursuit {
                 switch (choice){
                     case 1: playMatch(config, input, registry);
                         break;
-                    case 2: System.out.println("(Leaderboard coming next)");
+                    case 2: leaderboard.display();
                         break;
-                    case 5: System.out.println("(History search coming next)");
+                    case 5: searchHistory(input, registry);
                         break;
                     case 7:  running = false;
                         break;
@@ -67,14 +69,29 @@ public class PayloadPursuit {
         Match match = new Match(one.getName(), two.getName(), config, input);
         match.play();
 
-        one.recordMatch(new MatchRecord(p2, match.getScoreOne(), match.getScoreTwo()));
-        two.recordMatch(new MatchRecord(p1, match.getScoreTwo(), match.getScoreOne()));
+        one.recordMatch(new MatchRecord(two.getName(), match.getScoreOne(), match.getScoreTwo()));
+        two.recordMatch(new MatchRecord(one.getName(), match.getScoreTwo(), match.getScoreOne()));
+    }
 
-
-
-
-
-
+    private static void searchHistory(InputHelper input, PlayerRegistry registry) {
+        String name = input.readName("Search Player Name: ");
+        Player p = registry.findPlayer(name);
+        if(p == null){
+            System.out.println("No player called " + name + " found. ");
+            return;
+        }else{
+            System.out.println("\n=== Match history for " + p.getName() + " ===");
+            System.out.println("Wins: " + p.getWins() + " | Matches played: " + p.getMatchesPlayed()
+                    + " | Win %: " + String.format("%.1f", p.getWinPercentage()));
+        }
+        MatchRecord[] history = p.getHistory();
+        if(history.length == 0){
+            System.out.println("No matches played yet.");
+        }else{
+            for(MatchRecord record: history){
+                System.out.println(record.toString());
+            }
+        }
     }
 
 
