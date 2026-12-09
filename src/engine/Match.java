@@ -133,4 +133,12 @@ public class Match {
 
     }
 
+    public int getScoreOne(){
+        return scoreOne;
+    }
+
+    public int getScoreTwo(){
+        return scoreTwo;
+    }
+
 }
