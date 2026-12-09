@@ -67,4 +67,20 @@ public class LinkedQueue<T> implements QueueInterface<T> {
         return size;
     }
 
+
+    //Returns the entries front to end without removing them
+    public Object[] toArray(){
+        Object[] result = new Object[size];
+        int index = 0;
+        MyNode<T> currentNode = front;
+
+        while(currentNode != null){
+            result[index++] = currentNode.getData();
+            currentNode = currentNode.getNext();
+
+        }
+        return result;
+
+    }
+
 }
