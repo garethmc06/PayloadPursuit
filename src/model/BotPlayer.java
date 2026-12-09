@@ -1,0 +1,31 @@
+package model;
+
+import app.RuleConfig;
+import ui.InputHelper;
+
+import java.util.Random;
+
+
+// A simulated player, follows variant A's simulation rules
+public class BotPlayer extends Player {
+    private final Random random = new Random();
+
+    public BotPlayer(String name) {
+        super(name);
+    }
+
+    @Override
+    public int chooseGuess(InputHelper input, RuleConfig config, int firstGuess){
+        int guess;
+
+        if(firstGuess == 0){
+            guess = random.nextInt(config.getSimMinGuess(), config.getSimMaxGuess() + 1);
+
+        }else{
+            guess = firstGuess + config.getSimSecondOffset();
+        }
+
+
+    }
+
+}

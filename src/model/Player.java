@@ -1,6 +1,8 @@
 package model;
 
 import adt.LinkedQueue;
+import app.RuleConfig;
+import ui.InputHelper;
 
 // A player remembered for this session, includes their name, total wins, matches played and match history
 public class Player {
@@ -53,4 +55,14 @@ public class Player {
     public int getMatchesPlayed() {
         return matchesPlayed;
     }
+
+    // How many cards the player wants to draw
+    // Default behaviour = a human typing it in. BotPlayer overrides this (polymorphism)
+    // firstGuess = the other player's guess this round, or 0 if this player is going first
+    public int chooseGuess(InputHelper input, RuleConfig config, int firstGuess){
+        return input.readInt(name + ", how many cards? (1-" + config.getMaxGuess() + "): ",
+                1, config.getMaxGuess());
+    }
+
+
 }
