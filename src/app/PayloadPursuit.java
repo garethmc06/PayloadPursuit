@@ -27,7 +27,9 @@ public class PayloadPursuit {
             System.out.println("\n=== MAIN MENU ===");
             System.out.println("1. Play Match");
             System.out.println("2. View Leaderboard");
+            System.out.println("4. Compare Two Players");
             System.out.println("5. Search Player History");
+            System.out.println("6. List Players > X Wins");
             System.out.println("7. Exit");
             int choice = input.readInt("Choose an option: ", 1, 7);
 
@@ -36,7 +38,11 @@ public class PayloadPursuit {
                         break;
                     case 2: leaderboard.display();
                         break;
+                    case 4: comparePlayers(input,registry,leaderboard)    ;
+                        break;
                     case 5: searchHistory(input, registry);
+                        break;
+                    case 6: leaderboard.displayMoreThan(input.readInt("Show players with more than how many wins? ", 0, 1000));
                         break;
                     case 7:  running = false;
                         break;
@@ -92,6 +98,24 @@ public class PayloadPursuit {
                 System.out.println(record.toString());
             }
         }
+    }
+
+    private static void comparePlayers(InputHelper input, PlayerRegistry registry, Leaderboard leaderboard) {
+        String firstName = input.readName("Player 1 name: ");
+        Player first = registry.findPlayer(firstName);
+        if(first == null){
+            System.out.println("No player called " + firstName + " found. ");
+            return;
+        }
+        String secondName = input.readName("Player 2 name: ");
+        Player second = registry.findPlayer(secondName);
+        if(second == null){
+            System.out.println("No player called " + secondName + " found. ");
+            return;
+        }
+
+        leaderboard.compare(first, second);
+
     }
 
 

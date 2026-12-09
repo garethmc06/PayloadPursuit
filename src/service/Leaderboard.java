@@ -56,4 +56,31 @@ public class Leaderboard {
 
     }
 
+    // head-to-head stats for two players side by side
+    public void compare(Player a, Player b) {
+        System.out.println("\n=== Compare Players ===");
+        System.out.printf("%-15s %10s %10s%n", "", a.getName(), b.getName());
+        System.out.printf("%-15s %10d %10d%n", "Matches played", a.getMatchesPlayed(), b.getMatchesPlayed());
+        System.out.printf("%-15s %10d %10d%n", "Wins", a.getWins(), b.getWins());
+        System.out.printf("%-15s %9.1f%% %9.1f%%%n", "Win %", a.getWinPercentage(), b.getWinPercentage());
+    }
+
+    // Filter, shows the players on the leaderboard above a certain win threshold
+    public void displayMoreThan(int minWins) {
+        Player[] sorted = getSorted();
+        System.out.println("\n=== Players with more than " + minWins + " wins ===");
+
+        boolean anyFound = false;
+        for (Player p : sorted) {
+            if (p.getWins() > minWins) {
+                System.out.printf("%-15s %3d wins%n", p.getName(), p.getWins());
+                anyFound = true;
+            }
+        }
+
+        if (!anyFound) {
+            System.out.println("No players have more than " + minWins + " wins.");
+        }
+    }
+
 }
