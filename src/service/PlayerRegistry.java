@@ -1,6 +1,7 @@
 package service;
 
 import adt.LinkedBag;
+import model.BotPlayer;
 import model.Player;
 
 // Holds every player in the current session looking up a name returns the existing Player
@@ -39,6 +40,18 @@ public class PlayerRegistry {
     // Returns the bags current size
     public int size(){
         return players.getCurrentSize();
+    }
+
+
+    // Like getOrCreate, but crease a bot player for new names
+    public Player getOrCreateBot(String name){
+        Player p = findPlayer(name);
+        if(p == null){
+            p = new BotPlayer(name);
+            players.addNewEntry(p);
+        }
+        return p;
+
     }
 
 }
