@@ -31,4 +31,9 @@ public class BotPlayer extends Player {
 
     }
 
+    @Override
+    public boolean isBot(){
+        return true;
+    }
+
 }

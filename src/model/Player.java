@@ -64,5 +64,12 @@ public class Player {
                 1, config.getMaxGuess());
     }
 
+    // Method made for Level 7 payload advisor implementation
+    // Whether this player is a bot. Humans return false; Bot player overrides this to return true
+    // Used so only human players are shown the Payload advisor.
+    public boolean isBot(){
+        return false;
+    }
+
 
 }

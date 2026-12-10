@@ -10,6 +10,7 @@ public class Deck {
     private static final int DECK_SIZE = 52;
     private ArrayStack<Card> cards;
     private final Random random;
+    private int remainingValue;  // Payload Advisor
 
 
     // Normal Deck:Different shuffle every game
@@ -39,9 +40,11 @@ public class Deck {
     public void reset(){
         Card[] temp = new Card[DECK_SIZE];
         int index = 0;
+        remainingValue = 0;
         for(Suit suit: Suit.values()){
             for(Rank rank : Rank.values()){
                 temp[index] = new Card(rank, suit);
+                remainingValue += temp[index].getValue();
                 index++;
             }
         }
@@ -71,7 +74,9 @@ public class Deck {
     }
 
     public Card draw(){
-        return cards.pop(); // Do not check for empty deck here as the IllegalStateException fires automatically.
+        Card card = cards.pop();
+        remainingValue -= card.getValue();
+        return card; // Do not check for empty deck here as the IllegalStateException fires automatically.
     }
 
     /**
@@ -81,6 +86,16 @@ public class Deck {
      */
     public int cardsRemaining(){
         return cards.size();
+    }
+
+    // Class used to calculate the average for Payload advisor
+    public double averageCardValue(){
+       if(cardsRemaining() == 0){
+           return 0;
+       }else{
+           return (double) remainingValue/cardsRemaining();
+       }
+
     }
 
 

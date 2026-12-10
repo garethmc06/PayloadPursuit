@@ -57,6 +57,14 @@ public class Match {
             addScore(second,secondResult.getScore());
             System.out.println(playerOne.getName() + ": " + scoreOne + " | " + playerTwo.getName() + ": " + scoreTwo);
 
+            // Round winner: lower score wins the round
+            if (firstResult.getScore() < secondResult.getScore()) {
+                System.out.println(first.getName() + " wins the round");
+            } else if (secondResult.getScore() < firstResult.getScore()) {
+                System.out.println(second.getName() + " wins the round");
+            } else {
+                System.out.println("Round drawn");
+            }
 
             int newTarget = adjustTarget(target,firstResult.getTotal(),secondResult.getTotal());
 
@@ -112,6 +120,12 @@ public class Match {
     // One players turn: moved here from payload pursuit and it now returns a TurnResult;
     private TurnResult playTurn(Player player, int target, int firstGuess){
         System.out.println("\n--- " + player.getName() +"'s turn (target " + target +") ---");
+
+        if(!player.isBot()){
+            System.out.printf("Payload Advisor: %d cards left, average value %.1f -> suggest about %d cards%n",
+                    deck.cardsRemaining(), deck.averageCardValue(),
+                    PayloadAdvisor.suggestCards(deck, target, config.getMaxGuess()));
+        }
         int guess = player.chooseGuess(input, config, firstGuess);
 
         Hand hand = new Hand();
