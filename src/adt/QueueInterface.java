@@ -1,5 +1,6 @@
 package adt;
 
+// Interface for a queue linked chain ADT
 public interface QueueInterface<T> {
 
     // Adds an entry to the back of the queue.

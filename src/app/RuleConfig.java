@@ -1,5 +1,7 @@
 package app;
 
+
+// Pre-determined Rules of variant A, improves consistency across the application
 public class RuleConfig {
     private final int roundsPerMatch;
     private final int initialTarget;

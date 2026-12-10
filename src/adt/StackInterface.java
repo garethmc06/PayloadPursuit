@@ -1,5 +1,6 @@
 package adt;
 
+// Interface for a Stack linked chain ADT
 public interface StackInterface<T> {
     void push(T newEntry);
     //Adds a new entry to the top of the stack

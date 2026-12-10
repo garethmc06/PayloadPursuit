@@ -1,5 +1,6 @@
 package adt;
 
+// Interface for a linked bag ADT
 public interface BagInterface<T> {
     // Returns the number of entries currently within the bag.
     int getCurrentSize();

@@ -7,6 +7,11 @@ import model.Hand;
 import model.Rank;
 import model.Suit;
 
+
+// The Score calculator applies the scoring rules: under the target score the gap, over the target
+// scores the gap * the penalty multiplier, and an exact hit score the perfect bonus.
+// Also decides whether an Ace should be worth 1 or 11
+// All of the values come from RuleConfig.
 public class ScoreCalculatorTest {
     public static void main(String[] args){
         ScoreCalculator calc = new ScoreCalculator(RuleConfig.variantA());

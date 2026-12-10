@@ -1,5 +1,7 @@
 package model;
 
+
+// Card class with methods describing how it will work
 public class Card {
     private final Rank rank;
     private final Suit suit;
