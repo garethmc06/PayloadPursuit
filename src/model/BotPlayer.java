@@ -22,7 +22,7 @@ public class BotPlayer extends Player {
             guess = random.nextInt(config.getSimMinGuess(), config.getSimMaxGuess() + 1);
 
         }else{
-            guess = firstGuess + config.getSimSecondOffset();
+            guess = Math.min(firstGuess + config.getSimSecondOffset(), config.getMaxGuess());
         }
 
         System.out.println(getName() + " (bot) draws " + guess + " cards");
