@@ -6,7 +6,7 @@ import ui.InputHelper;
 import java.util.Random;
 
 
-// A simulated player, follows variant A's simulation rules
+// A simulated player, follows the variant's simulation rules
 public class BotPlayer extends Player {
     private final Random random = new Random();
 
@@ -24,6 +24,9 @@ public class BotPlayer extends Player {
         }else{
             guess = firstGuess + config.getSimSecondOffset();
         }
+
+        System.out.println(getName() + " (bot) draws " + guess + " cards");
+        return guess;
 
 
     }
