@@ -5,15 +5,21 @@ package engine;
 public class TurnResult {
     private final int total;
     private final int score;
+    private final int guess;
 
-    public TurnResult(int total, int score) {
+    public TurnResult(int guess, int total, int score) {
         this.total = total;
         this.score = score;
+        this.guess = guess;
     }
     public int getTotal() {
         return total;
     }
     public int getScore() {
         return score;
+    }
+
+    public int getGuess() {
+        return guess;
     }
 }

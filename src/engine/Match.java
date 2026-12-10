@@ -4,7 +4,9 @@ import adt.LinkedQueue;
 import app.RuleConfig;
 import model.Deck;
 import model.Hand;
+import model.MatchRecord;
 import ui.InputHelper;
+import model.Player;
 
 import java.util.Random;
 
@@ -17,12 +19,12 @@ public class Match {
     private final Deck deck = new Deck();
     private final Random random = new Random();
 
-    private final String playerOne;
-    private final String playerTwo;
+    private final Player playerOne;
+    private final Player playerTwo;
     private int scoreOne = 0;
     private int scoreTwo = 0;
 
-    public Match(String playerOne, String playerTwo, RuleConfig config, InputHelper input) {
+    public Match(Player playerOne, Player playerTwo, RuleConfig config, InputHelper input) {
         this.playerOne = playerOne;
         this.playerTwo = playerTwo;
         this.config = config;
@@ -33,7 +35,7 @@ public class Match {
 
     public void play(){
         int target = config.getInitialTarget();
-        LinkedQueue<String> turnOrder = new LinkedQueue<>();
+        LinkedQueue<Player> turnOrder = new LinkedQueue<>();
         if(random.nextBoolean()){
             turnOrder.enqueue(playerOne);
             turnOrder.enqueue(playerTwo);
@@ -44,16 +46,16 @@ public class Match {
 
         for(int round = 1; round <= config.getRoundsPerMatch(); round++){
             deck.reset();// Fresh shuffled deck for each round
-            String first = turnOrder.dequeue(); // take the first player off the front
-            String second = turnOrder.getFront(); // the other player is now at the front
+            Player first = turnOrder.dequeue(); // take the first player off the front
+            Player second = turnOrder.getFront(); // the other player is now at the front
 
-            System.out.println("=== Round " + round + " | Target " + target +" "+ first + " goes first===");
-            TurnResult firstResult = playTurn(first,target);
-            TurnResult secondResult = playTurn(second,target);
+            System.out.println("=== Round " + round + " | Target " + target +" "+ first.getName() + " goes first===");
+            TurnResult firstResult = playTurn(first,target,0);
+            TurnResult secondResult = playTurn(second,target,firstResult.getGuess());
 
             addScore(first,firstResult.getScore());
             addScore(second,secondResult.getScore());
-            System.out.println(playerOne + ": " + scoreOne + " | " + playerTwo + ": " + scoreTwo);
+            System.out.println(playerOne.getName() + ": " + scoreOne + " | " + playerTwo.getName() + ": " + scoreTwo);
 
 
             int newTarget = adjustTarget(target,firstResult.getTotal(),secondResult.getTotal());
@@ -72,14 +74,17 @@ public class Match {
         }
 
         System.out.println("=== Final Scores ===");
-        System.out.println(playerOne + ": " + scoreOne + " | " + playerTwo + ": " + scoreTwo);
+        System.out.println(playerOne.getName() + ": " + scoreOne + " | " + playerTwo.getName() + ": " + scoreTwo);
         if(scoreOne > scoreTwo){
-            System.out.println(playerTwo + " WINS THE MATCH!!!");
+            System.out.println(playerTwo.getName() + " WINS THE MATCH!!!");
         } else if (scoreOne < scoreTwo) {
-            System.out.println(playerOne + " WINS THE MATCH!!!");
+            System.out.println(playerOne.getName() + " WINS THE MATCH!!!");
         } else{
             System.out.println("ITS A DRAW!!!");
         }
+
+        playerOne.recordMatch(new MatchRecord(playerTwo.getName(), scoreOne,scoreTwo));
+        playerTwo.recordMatch(new MatchRecord(playerOne.getName(), scoreTwo, scoreOne));
 
 
     }
@@ -96,8 +101,8 @@ public class Match {
     }
 
     // Adds the scores
-    private void addScore(String name, int score){
-        if(name.equals(playerOne)){
+    private void addScore(Player player, int score){
+        if(player == playerOne){
             scoreOne += score;
         }else{
             scoreTwo += score;
@@ -105,9 +110,9 @@ public class Match {
     }
 
     // One players turn: moved here from payload pursuit and it now returns a TurnResult;
-    private TurnResult playTurn(String name, int target){
-        System.out.println("\n--- " + name +"'s turn (target " + target +") ---");
-        int guess = input.readInt(name + ", how many cards? (1-" + config.getMaxGuess() + "): ", 1, config.getMaxGuess());
+    private TurnResult playTurn(Player player, int target, int firstGuess){
+        System.out.println("\n--- " + player.getName() +"'s turn (target " + target +") ---");
+        int guess = player.chooseGuess(input, config, firstGuess);
 
         Hand hand = new Hand();
 
@@ -129,7 +134,7 @@ public class Match {
         System.out.println("Final Total: " + finalTotal);
         System.out.println("Final Score: " + score);
 
-        return new TurnResult(finalTotal,score);
+        return new TurnResult(guess,finalTotal,score);
 
     }
 
