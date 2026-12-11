@@ -84,7 +84,7 @@ public class RuleConfig {
                 -4,// perfect hit bonus
                 4,//undershoot shift
                 2, //sim min guess
-                -4,// overshoot shiftz
+                -4,// overshoot shifts
                 6,//sim max guess
                 1,//sim second offset
                 26,//max guess
